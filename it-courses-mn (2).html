@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МТ Хичээлүүд — Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg: #05080f;
+  --bg2: #090d18;
+  --panel: #0d1220;
+  --panel2: #111827;
+  --line: rgba(255,255,255,0.06);
+  --line2: rgba(255,255,255,0.1);
+  --white: #f0f4ff;
+  --muted: #5a6a88;
+  --muted2: #7a8ba8;
+  --c1: #4f8eff;   /* blue */
+  --c2: #00e5c0;   /* teal */
+  --c3: #ff6b35;   /* orange */
+  --c4: #b46eff;   /* purple */
+  --c5: #ff4d7a;   /* red */
+  --c6: #ffd166;   /* yellow */
+  --c7: #43e97b;   /* green */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--c1);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .2s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(79,142,255,0.4);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform .12s ease, width .2s, height .2s;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 64px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(79,142,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(0,229,192,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(180,110,255,0.05) 0%, transparent 70%);
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+.hero-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--c1);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-label::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--c1);
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  color: #fff;
+  margin-bottom: 36px;
+}
+.hero-title .outline {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+  color: transparent;
+}
+.hero-title .accent { color: var(--c1); }
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.hero-desc {
+  font-size: 16px;
+  color: var(--muted2);
+  line-height: 1.8;
+  max-width: 420px;
+  font-weight: 300;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  flex-shrink: 0;
+}
+.hstat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.hstat-num span { color: var(--c1); }
+.hstat-label { font-size: 12px; color: var(--muted); margin-top: 6px; letter-spacing: 1px; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* FILTER NAV */
+.filter-section {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,8,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line2);
+  padding: 0 64px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-section::-webkit-scrollbar { display: none; }
+
+.f-btn {
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: color .2s;
+  white-space: nowrap;
+  position: relative;
+}
+.f-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 20px; right: 20px;
+  height: 2px;
+  background: var(--c1);
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+.f-btn:hover { color: var(--white); }
+.f-btn.active { color: var(--white); }
+.f-btn.active::after { transform: scaleX(1); }
+
+/* COURSES */
+.courses-section {
+  padding: 80px 64px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 56px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.course-count {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+.course-count span { color: var(--white); }
+
+/* Individual course cards — full width rows */
+.course-item {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr auto;
+  gap: 0;
+  align-items: start;
+  padding: 40px 0;
+  transition: all .3s ease;
+  position: relative;
+  cursor: none;
+}
+.course-item::before {
+  content: '';
+  position: absolute;
+  left: -64px; right: -64px;
+  top: 0; bottom: 0;
+  background: transparent;
+  transition: background .3s;
+  z-index: -1;
+}
+.course-item:hover::before {
+  background: rgba(255,255,255,0.02);
+}
+.course-item:last-child { border-bottom: 1px solid var(--line); }
+
+.ci-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  padding-top: 4px;
+  transition: color .3s;
+}
+.course-item:hover .ci-num { color: var(--white); }
+
+.ci-main { padding-right: 48px; }
+
+.ci-cat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+
+.ci-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  transition: color .3s;
+}
+
+.ci-subtitle {
+  font-size: 13px;
+  color: var(--muted2);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.ci-desc { padding-right: 40px; }
+
+.ci-desc-text {
+  font-size: 14px;
+  color: var(--muted2);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.ci-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ci-topic {
+  font-size: 13px;
+  color: var(--muted2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ci-topic::before {
+  content: '→';
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+.ci-right {
+  text-align: right;
+  padding-top: 4px;
+  min-width: 140px;
+}
+
+.ci-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+.ci-skill {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  color: var(--muted);
+  transition: all .2s;
+}
+.course-item:hover .ci-skill {
+  border-color: rgba(255,255,255,0.15);
+  color: var(--muted2);
+}
+
+.ci-level {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Color accents per category */
+.cat-tech  { background: rgba(79,142,255,0.1);  color: #4f8eff; }
+.cat-dev   { background: rgba(0,229,192,0.1);   color: #00e5c0; }
+.cat-data  { background: rgba(255,209,102,0.1); color: #ffd166; }
+.cat-mgmt  { background: rgba(180,110,255,0.1); color: #b46eff; }
+.cat-sec   { background: rgba(255,77,122,0.1);  color: #ff4d7a; }
+.cat-ai    { background: rgba(255,107,53,0.1);  color: #ff6b35; }
+
+.dot-tech  { background: #4f8eff; }
+.dot-dev   { background: #00e5c0; }
+.dot-data  { background: #ffd166; }
+.dot-mgmt  { background: #b46eff; }
+.dot-sec   { background: #ff4d7a; }
+.dot-ai    { background: #ff6b35; }
+
+.ci-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+/* hover glow line left */
+.course-item::after {
+  content: '';
+  position: absolute;
+  left: -64px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent-color, var(--c1));
+  transform: scaleY(0);
+  transition: transform .3s ease;
+  transform-origin: top;
+}
+.course-item:hover::after { transform: scaleY(1); }
+
+/* HIDDEN for filter */
+.course-item.hidden {
+  display: none;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 60px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+}
+.footer-title span { color: var(--c1); }
+.footer-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 300px;
+  text-align: right;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.course-item {
+  opacity: 0;
+  animation: fadeUp .5s ease forwards;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { padding: 0 28px 64px; }
+  .hero-title { font-size: clamp(42px, 10vw, 72px); letter-spacing: -2px; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .courses-section { padding: 60px 28px; }
+  .filter-section { padding: 0 28px; }
+  .course-item { grid-template-columns: 48px 1fr; gap: 16px; }
+  .ci-desc, .ci-right { display: none; }
+  footer { padding: 40px 28px; flex-direction: column; gap: 24px; }
+  .footer-note { text-align: left; }
+}
+
+/* Logo + credit bar */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  background: rgba(5,8,15,0.75);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar-logo {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(79,142,255,0.35);
+  box-shadow: 0 0 18px rgba(79,142,255,0.18);
+}
+.topbar-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+.topbar-name span {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.topbar-credit {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-align: right;
+  line-height: 1.6;
+}
+.topbar-credit strong {
+  color: var(--c1);
+  font-weight: 500;
+  font-family: 'Syne', sans-serif;
+}
+.hero { padding-top: 80px; }
+
+</style>
+</head>
+<body>
+
+
+<div class="topbar">
+  <div class="topbar-left">
+    <img class="topbar-logo" src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADVAO0DASIAAhEBAxEB/8QAHQAAAgMAAwEBAAAAAAAAAAAAAAcFBggBAwQCCf/EAE8QAAEDAwMCBAMEBQcHCQkAAAECAwQFBhEAByESMQgTIkFRYXEUMkKBFRYjUpEXM2JygqGxJENTkqLR4SY0VmNzg5OV0ic1RGWUsrPC8P/EABwBAAEEAwEAAAAAAAAAAAAAAAADBAUGAQIHCP/EADgRAAEDAgMECAUDBAMBAAAAAAEAAgMEEQUhMRJBUWEGEyJxgbHB0QcykaHwFELhIyRS8TNighX/2gAMAwEAAhEDEQA/ANl6NGjQhGjRo0IRo0aNCEaNGvlxaG21OOLShCQVKUo4AA7knQhfWjSY3G8Rdk20HYlCUbmqKQQExHAmMlX9J/BBH9QL+eNZt3F3ivy9y6xPqxgU1eR+j6fllop54Wc9TnHcKPScZCRqWpcGqJ8yNkc/ZJulaFuGjXTblZrM+j0mtQp06npSZbMd0LLPUSAFEcZyk5HccZxkamNYS8L9yi194qQFrDcOqA0x8ZwB5mPL47Z81LY+QUdbOum9LStcf8objplNWRlLT8hKXFD+ijPUr8hpPEMPdTTCNlzcf7WWP2hcqf1kPxW3Nd1v7vORKTdddp8R+nR5CGI1QdabSSVoJCUqAGS3n66aVd8TO28DIp4rNZVnAMWH5af4vFHH0B1nLfvcGn7k3bErkGkSKd9nhCIoPuJUpwBa1pPp4GOtXue+pDB6GaOfalZ2bHX2K0keCMioP+UPcD/p1dH/AJs//wCvR/KHuB/06uj/AM2f/wDVqs6NWjqI/wDEfRN7lbk8Ks2rVTZ+JVKzVZ1TkypklQemSFPLCUuFsJClEnA6Dx8zpq6yfs34gbasmw6Xa0+26usQkudT8RTSwtS3FOKV0qUnHKz76b9vb+7W1haWjcX6NdIz01BhbCR9XCPL/wBrVLr6Co657xGbEm1uHgnTHiwF00dQ1uXTblxOzGaHWoU96E8tiU006CtlaVFJCk9xyDg4we4yNQ+4l706hbXVm8KZPhzW48RRiOsvJcbceVhLQ6k5GCtSB+evz9p0ybTprU6DOlxZrRyiUy8pDyT7kLB6sn451th2FGsY5xNrZDv3+iHybJX6Z6NY9258S900Xy4d3REXDCGAZDfSzLQOfhhDnsACEn3KjrSO3m5lmX2yP1frDS5YT1Lgv/spKPjlB5IH7ycp+em1XhtRS5vFxxGn8eKy14crjo0aNMFujRo0aEI0aNGhCNGjRoQjRo0aEI0aNGhCNGjXiaq9Ldrb9EbqEZdTjsIkOxA4PNQ2okJWU98EpPP+8ayATohe3UFf9r069LOqVs1UH7NOZ6CsDKm1ghSFjPulQSofTU7qn7obj2xt5SRMrssqkupJiwWcKfkEd+lOeEjIyo4AyOckAqQNkdIBF826ywbWzWB7oodRtm4p9Aq7IanQHiy6kdj7hSf6KkkKHyUNR2rbuzfc7cS7l3BOp8OAQ0GGWY4yQ2kkjrWeVq9R9WB8gNeCwLTq17XVFt2jJb+0P5Wtxw4Qy0n7zij8Bx9SQPfXRGPc2IPlyNs/VM7Z5KCbWttxLja1IWkhSVJOCkjsQfY69lFpNUr1WEKkwJNQnvkq6GklS1nPKifqRyfcj46YNj0zZir15Fu1Gp3a19qcDMatlyO1HWvOEq8rpUW0KOMFRUeR1dPOIfejbir7a3MinSZIkxpCS/TZ6E9HWEkZyOelaCU5xkcpIPOBoKlrpOq0cdLjX84ao2crr3wdmbydrEWi1KTbtCq8xHmRafVKs2iQ+nnlCG+sn7qvh2Pw1VL2tat2bcT1BuCII01pKV4SsKQ4hWelaFDuk4P5gggEEa0tvSLZrsPbDdOvVxyj05CmHnCzBckOvKUG5LbYCB6CPKc5PbJwCeNL3xa0av1OfC3IEmmzbfqcRqJTHoS1Eto6Vut9fUBnq6lqCh9CAQCphSV0kr2CTLavuIzB0B35LdzABkoCibYQYO26Nw7+rEulUiUUppsKCylyZNKgSgpKyEJCgkqGc5SCokDvEN21ZlVti4K5QbgqzLtGioeNLqUVoPO9bzbYcS62rpUgdeCOkKB6fZQOnB4vHGZO2Vgy6YpJpDh/YlB9B6o6S1j+wF4+WdZti/asPpi+fgsnzw11YLQUknrx+HISeeMgfLStHJJUxdaXWJOmWQB0/lYcA02Vw2s25qW4zlQhUKoxGKlCbDxZmIWlpbZIGQ6kKwrP4SntyCeceWZt1djUOZPhQotagQioSZdImszENdIJPWG1FaMYOepI7HTg8MB/VbaDcLcAgh1ttTMfq9ywyVpx9VvBP1T8tIO3a3Kt5upGKvAn0t+mySVEZZdThefj2zz763jmmkmkawizSAMuWfBYIAAuvA2tbbbrba1IQ7jzEpUQF4OR1D3we2dcaeP8lloWDt5HuvdV+ov1OoACFQ4LoaV1EZCFqxnqSOVKyEp7eo4zSU2rSbrteuXJZcaoQXaEhL9SpEx9Mnpjq6v2zLwSgqCehRUhScgchR4BVZWRvuR8t7X3X0/i+nNBaQqJp1eE3bv9arzFz1JjqpFCeS431Dh6WMKQn6IBCz8+juCdJXT68PG+cOzadGtG5ac03RkuKLVQitnzGSpRUS6gZLgyT6k+oDAwruE8S679O4QC5PlvshltrNa/0a81LnwapT2KjTZbEyHIQHGX2HAttxJ7FKhwRr06oBBBsU8Ro14qLV6XW4Rm0ioRp8YOrZLsdwLT1oUUqTke4II17dBBBsUI0aNGsIRo0aNCEaNGjQhGjRqvbiXfR7GtSXcVadIYZHS20jHmSHT91tA91HH0ABJwATrZjHPcGtFyUE2UBvjuZTttrW+1rDcmsTApumwyf5xYHK1Y5Dacgk/MAcqGsRwLxueDepvSPV3v08p8vuSl8+Yo8FKk9igjCejsAABjAx9bg3fWL5umTcVbcSZD2ENtIJ8uO0CeltGfYZPPuSSeTqA1ecOw5lLFZwu46+3d5po9+0Vq2s+J6mDbqPNpVNzdkgFpyC6FFiKsAZdUrjrQc5SAQT2PTgkZmqc+v3fcxlzn5lYrNQdCAekrcdUfuoSlI4HwSkAD2A1F6vO0W4723NWNRh2zRqm+5lLj8nzEyQ2QP2bTgJS2MgknoJVnngDCkVFHRscYGXcef2vwWC4u1K8sChUJO3dxVR56TKr9PejMFgDpjxEuPLQV9YP7Vf7LHHoAcB9Z+6wPBhUYETdKbAllCXqjS3GoxUfvKStC1IHzKUqV/YOrzTapsnunb1wByIqypshtg1OR+zjpz56S2vr5aVlzAyoBR6scZ1Q7y2FvGyloua37hpkynxFpkIqP2pMJyKAchxXWrowOOUqJP7vtpm+pZOx8ExLHO0v3DQ6arcNIIIVbvmLTtq7smWvR7bS9U4PSW6tWwmUooUkFDkdjpDKRxwtYdOQoekggXnxAXEq4fD5txOqzqV12W6HllQAW6hDK0OuYHspZaVxx6hqm3JvNOuulRWbus6167PiJwxPkMutuAHv1Btac5IBKQUpPw156TaG5+7tRZqcelrdiJaTHjyXUJiQYzCeENsjAHlp7YbCj7nJydLdURsS1FmlupJ1ytlyOtvABa31AVudvGx5nhwptg3NcD5rMVYfZNNhKlFlIeUtCSVFDZV5aiggL4zyeCNVLcfc5FesaiWDQKdIg27SENgOTHErlS1ISUpUvp9KByolIzk4OQBjTZtXwqRghLl1XW+4sgFTFMZSgJPuPMcCuof2E6YtH8P21VOAKrdcnODuuXMecz/Z6gn+7TA19BC64JdmTyBP09VvsPKyvau582nWY7ZNxUWHdFtLPU1ElPLZdjKzkFp5GSgZyexIzwQMgw9ZueC5TX6TbluM29TpakGalMxyVIkhKupKFPLAw2CAroSlIKgCerAxt5vabbFtOBYVuq+a4Daj/ABI10y9ndrpTZQuxqK2D7sMeSf4owRrVuNUgcXBhzz5X42va6OqdxWYBuTajuxL+2UOBWqM444Hvtby25iXFeeHilakhtQBwEghBwAM55JV1uSYkO46VMqAzDjzmHZIxnLSXElYx7+kHWw694aNtZ7av0e3VqM4TkKjTVOD6Ye6+PpjSrvPwvXXTkLkWxV4NcbGSI7w+yv49gkklCj8ypA07pMSoe01ri3aN8+J55+aw5j16PFVflXibmM0hhNNqFDTS2HhCnRESY0krU4fN59Q7ABTakn0cHVi2hg29auyN17kuUaRRWKzTyhuC/ML7a0IC0NlkrSFhLq3MALKyfSQogjSScr102ZIh2/eNpUyo/o9JEKJclNLpYbzyllYUkqazjjqWjjgDVzoleq++1alUS8LiFJhwIDkunUqkxglMh9AwAlCiouKCSfTkkjPT0+o6xLS7FO1gyYLXI3gchvPHcgOu6+9JFptxXlstIW66ohCEISVKWo8AADkknAAHJ1c77sSRQTJl02U1VIEMobqQZdS49Sn1JBLEgJ44USgOp9ClJUPSr069EKM9t8x9pkBC76k4YgQGCHl0kL9JdcCc/wCVKB6Wmhko6utQ6ulOnLSadR/D9tS9V69Fi1G9biZLCIjuHAkEZLJ+LSMguEcKUQnP3NPKmrLC3YzubAf5cTyAG/010a2+qUOzW69f22qYTHK51Dec6pdNWvAOe7jRP3HP7ldleyksvxAb/M1yjt25YUmQ3GmMJVUJ5SppwJUP+boB5B/fV+QJ5Iz3U5LUye7KagRYCXSFfZ4oUGkHAz0BSiUgnJ6c4GcDAAGvPrd9BBJMJnN7Q/M+5AeQLJkbBboSttbkPn+a9b01SRUIyASUHsHkJ/fSO4H3kjHcJxummzYdSp8eo0+S1KiSWkusPNKCkOIUMhQI7gg6/M7Tz8L27xtOotWhcUkC35jp+zSHFcQXlH3Ps0onn2So9XYqIjsZwzrh10Y7Q15/yt4n2yK2No0aNU9OUaNGjQhGjRrrlyGYkV6VIcDbLKFOOLPZKQMk/wANCyASbBdmqVu5trQdyaK1Bq65MeRFKlw5TCyFMqUAD6T6VA4AII+hB51a6VUqfVoLc6lzY02K4PQ8w4FoV+Y416tbxSujcHxmx4oewtJa4Zr8/N1NsLp26nJbrMdMinur6I1Sjglh08kJPuheAT0n4HBUATqk6b/io3BXeF+ro0CR1UWhrUw0En0vSM4dc+YBHQn6KIOF6UGuhUb5XwNdL8xTFwAOSNGjRpysK4bdfoP9E3c3clWXTqdIpTbKfJQHX3ZAlMvNJbaKh1/zK8nISkH1EA66reYu69G4Fg221Ml09h9x+PBSQG2ytZJeeUMJyMgdR4HZIyog9W2lj1zcC52qFQ2wk4C5UtxJLURrP3147nuEpByo/ABSk7q2zsO39vrdRR6FHIKsKkynMF6U4B99av44AwBnAA1D4jXx0d7ZuOYG4ZWv+fZKMYXJc7S+Ha2rZbZqN1Bm4awMK6FpzEYPcdDZ++R+8v4AhKdO5ICUhKQAAMAD21zo1UKiplqHbUhuU5DQ3RGjRo0gso0aNGhCNGjRoQou57dodz0pdLuClRalDXyWn2wrpPspJ7pUPZQwR7HWWd5vDfUKM0/WLG86r01IKnKY565LI7ktn/OpH7v3+Pxk8a60ae0dfNSOuw5cNy1cwO1WGPDlclg2zecSTd1ILUhhSkwqiHFFphxXALrZ4BHICxgJzlQ46xVN0LwrV73nNrdbIQ71lliMhwLbitJJw2lQJCsckqHCiSRwQBprxFbGsXU1Iuq0Y7ce4kArkxU4S3UQB/BL3wV2V2V7KTj9xC23FtOtracbUULbcSUqQoHBSoHkEEEEHkHVuoZYKpxqGfNaxB3d3f8Als02eC3srjRo0ak1ouDwMnT+2c8OVUryWaxfYfpNMUApFOT6ZT4/p/6JJHt9/n8BGdIEgEYIyDrafhP3CVdtkGg1OQXKzQkoZUpasqfjnIacOeSRgoUeTlIJ+9qLxeaeGDbh8TvC3jAJzTgpsONTqfGp8Nvyo0ZpLLKOonpQkYSMnk4AHfXfo14HazSWqyzRnKjFFSfSVtxfMHmqSBkq6e+Me/bVFLt5KesY599kXtn4L36NGjQtUag9wXPJsG4Xf3KXJV/BpR1OarO66yja+6lDuKPL/wDwq1pKbMJ5J3QN2qqMcXDzWMbbr1btuaJ1BqsqnSOOpTK8JXjsFpOUrHyUDp3WN4h1ANxL0pYUOxnQU/3raJ/iUk/JOs/6NVeGplh+Qr0JimBUGKD+5jBPEZO+vobjkn5WtjNsb/gLq+3FdapTx5LUc+dGCu/StlRC2j8gUgZ+6dIjcPae+rG8x6sUZb9PRkmoQcvRwB3KiB1Nj5rSkfXXZTJ06lzkT6bMkQpbf3XmHChYHwyOcfLtpxWN4g63TuiLdcEVeOODJjhLUgD5p4Qv/Y/PVuw7pdNFZs2Y5++vmuYYv8OKiG76F22OByd7H7dyzACCMg5B17rfpFRr9chUSkRzJqE54Mx2s46lH3J9kgAkn2AJ9ta1qFg7MbvtOTbffapVYUCtxUABh4H3LkdQwrnurpyfZWpHYPZIbc16qVmqVGNVZriRHgOtNFHlsnBWopOelajxwTgJ7+ojVtHSCmkgMjPm3D+Vzueimp5TFM0tI1BFj9CrvtJYVK28tFii08Jdkqw5Ol9OFSXscqPwA7JT7ADuck2/Ro1UpJHSOL3m5K3AtkjRo18NvNOLcQ26hamldDgSoEoVgKwfgcKBx8CPjrRZX3o0ajrirlIt2lrqlbnswISFJSp504SCo4A/M8aFgkAXKVnin3DetC0maNRpq41cqqvQ40rC47CSCtfyJOED45UR93TB2zumPedjUu44/SFSmR57af8ANPJ9LiPyUDj4jB99Yu3zvZ++L7kzUz0TabFyxT1oimOPKznPSVKVknPJOTwcJ+6L74RLvfpVel221QptQRUFJcU9GkfzJHHUttagjpA7qThXsQr04RD+0oCDFNuuc2/ZOQ8O5a30aNGllYEaNGjQhGs1eLnatD0V7cS34wS+ynNZZQMeY2B/zgD95I4V8U8/hOdK6+XW23mltOoS42tJStChkKB7gj3GnVHVPpZRI3/YWrmhwsvzI17qBRqtcFTRS6HTZdSmr5DMZsrUB26jj7qf6RwB7nWo6V4XLdauifOq9bkO0IPqch05j9kUtHnocdznAzgdODhIJVkkasdS3L2w20pqqJZ9OjS3UZzHpaUpa6vi492Jz3I61fEasVb0kpqdt2ZnnkPc+H1S1BhFXiEnV07C48vU6DxS5248L9QleVOvyqCC0cK/R0BQW6fkt3lKfcEICvkoaab9y7TbPwHKRRY8RExIAciU9IekuKA485wnv/2is47Z0j753cvO6uthc/8ARcBX/wAJBJQCPgpf3lfPkA/DVASlKU9KQAPgBqj4j0knqsgcvt9PddMwf4cBtn17/wDy31d6AeKal9b5XfcHmRqSsUCCrIxGV1SFD5unlP8AYCSPidePw4vKO89KW4tTjj6ZPWtaiVKPkrJJJ5J47nS41fPD2so3mtzHu5IB/wDpndQccz5J2F5vmPNXSuwylocIqYqaMNGw/Tf2TqdT4rZWjRo1aF57Rqh7812mUfbGtR50xDMiow3okRrut5xSCMAD2GeT2A76791txaRYVKC5GJVUfSTEgoVhTn9JR/CgHur8hk6yJdtx1i6q27WK5LMiS5wkAYQ0j2QhP4Uj4dz3JJJOo6urGxtMYzJ+yvHRLotPXytq5ezE0gji4g7uXE+A32idc640ary7cudcaNGhClrNpMqu3dSaRBddYkypaEIeaOFsjupxJ9ilIUr8tbuZQGmkNpKlBCQkFSionHxJ5J+esveEyjpm37Pq60hSKZC6UZHZx5WAf9VDg/PTX8SV5MWltlPaRKS3VKq2qHCbCsLPUMOLGOR0IJOfYlI9xqewxmxEXnf6LivxJxNv6sRHSJtz3uz8rW70zNGlz4crskXftZT5c0OGZCJgyHFA/tVNgYWD75SU5/pZ0xiQBknA1Jg3F1z+KRsrA9uhUTd9w0u1bdmV2sSEMRIrZUok4K1fhQn4qUcAD3J1mjw0bl1eXu3U4NUDr7NzvOSVIbSViPIAKgR8EdCeg/JKOwB1OeMW561FYiW/HfpiKZKHmK6WlrlKOCD6yjoQn29Kusg4OEk5zPAlPQZzE2M6408w4lxtbbhQpKgcghQ5B+Y50k93a7lXsSxF0dUxrdG68/wL9KdLLfXca1bQpTtGuKkPVV2fGK48RcYLjyMKxhSlen0kJJ7kZSQDr17Xbl0+57YeqNRp9QoDMBDbb8mrrbQ04vpJX0OEjq6cAlRSn7w474RfiY3fpV2si1LbYYlU9h4LfqLjQJcWk8BknlKfivgq7D08q2c4bOSk62tZHTl7XC505+CRMl1T8hx9SG0KcWVlLaAhAJOcBIwAPgBwNTFim5DdMJi0nn26w850xgy8lsqVg8ZUQn+OoTXGkVSWP2XBy/RDbqm12k2hBiXNVl1WsdJXLkKIx1qOehOAPSkYSDjnGffVg1kPw7bkX3Udw6Hbc2tVOqUwlYMdRQrCQg+pbiklZSkc46uSEj305PEDulTLMosyhsTp8W45MUOQvIj5wFEpC+tYKAAUnPdQ9h2OlmvGyrvT18L6frdAMs0s529WPEgxOVJLdsxSujqycJ8tSh1vnPb9olKs/uI+OtRpUlSQpJCkkZBB4I1+abzjjzy3nnFuuuKKlrWoqUpROSSTyST762x4ZbpqdyWAw3OpdPhtQEJYYciSUkOpGQMsjJZxjGDgH8IAwBiNxvYphhGIOmkex+/MJq6NGk9uJuoLd3zti1S+GaYtspqi1jCep/0s8nsElIJPbCz8NKEgKbmmZC0Oed4H1Un4maNJqu1suTFefSac4mU60hwhDzQ4WFjsoAHr5/c1kcca/QCfFYnQJEGUgOMSGlNOpP4kqBBH8DrA9ShO0ypS6ZIPU9CkORnDjuptRST/ABB1B4rHZ4fx9F2T4c13WUstKf2G47nexH3Xn0aNGopdHRq07R1iDQNy6FWKm/8AZ4Ud9fnO4JCAppaMnHOMqGflqraNbMcWuDhuSNTA2ohfC/RwIPcRZfoGw60+w2+w4h1pxIWhaFBSVJIyCCO4I196yNsxuvPsmQilVQuzbeWrlocriE91N/FPxR+YwchWr6TUYNWprFSpspqXDkIC2nmlZSsfL/8AuNWamqmVDcteC8/Y/wBHqnBptmTNh+V24+x5fS4SuvPYmh3HWJVYXcNcanyVdTi3XEPIz7AApBAHYAKwBwMaoNZ8OdwR0lVLuOlzOcASWlxz9MjrydaZ0n/GGkK2NqKVJCkmZEyCM/55OlIsLgqZmsIttG1+9L0vTHF6NgayW7RuIB08L/dIq8tsb0tKnuVKs0xoQG1JSuUxJQtAKiEpGMhfJIH3dU7T4rSlK8GlBOSrLcXJJz/n9IjUFiVI2kqDE03A911vopjE+L0H6icAO2iMr6AA7yc81xo0aNMFZVpLwmiNT7EuKtzHmo7CZxDzziglKG2mULKiTwAOtRz9dKbxTXj+sl3MQqdccOrUWO2HGEQ0I8tCyOcrStRcV35PSBnAHJJaGxt32naG0QXdNQbiMTKhKSkLjrcS70pb6k+lJycEcHvzjODrL1zrozlxVBdvMvsUlT6jDbfVlaG88An/AAzzjGedWOmygYF5a+I9YXYnOwHV1jnnkAB4Jo+FS5K1R73fplJobtZRUUIS+hM1TIjICwC+UklCgAeSU9Q9iMkK2LU4cWoU6TT5zKHokllbL7a/urQoEKB+RBI1+eFlVmq0C6IFUolSbps5t0JRJdI8tAV6SV5BHRgnPB406/FrTbsbjW1VagpibDFOTHmT4iClKpKjlaVYOPLPpKMj97nThrrAqsYbW9VRuJBds+qTe4lCpVt3nUaNRaqiqQY7pS1IT0kkfukpJBI7EjGcdk9hX9GudaKuyODnEgWCd+1q527FCpe3tetmRNgUlR+z3BHfLblOb6fuKK0rSvqwlIR6eAnj09QU950b9XrpqNF83zPsj6m+XG1qT/RUW1KT1DsQCcHIOCCB67Fve5bJly5NuVAxVS2Cw8lSQtChg9Kuk8dSScpPtz3BINdJJJJJJJySTknWU5nqGSwtBzeNTy3fhRrjXOjWEzTa2H3ZpG3TMpmbaTcx2QfVUYzmJJT3DZCuCnPwKfmCedd+929z1/0tNFp1F/RlPCwtbrroW86OD08ABKcgEgE5wNJ7XGs3NrJ6MQnEPUg9nuXOm/4ZbYq9zXU15F0uU2lQXkvy4TFQU29JCSD0hpJGUE4ClHjGR30n9d0OTJhSm5cKS9GktHqbeZcKFoPxChyDrCSpZmwyh7hcDwX6PVyXIgUeZNiQHag+wypxuK0oBbxAz0JJ4yew1+fm4NfnXDfNVrc1Drch6Uohl9zzSyEnCWySMEJAxjGPljjTjtC6L7b8OleuJd0y6e+ioARp9RfXIdnJKehbLRcCijnp6Sn8SV5I5Kc963e66lsYreuZGG3F81vjZi8Il12XT1rrNKm1ZEZKpjEPpQpjJISFtBSug4HyGc4AHAzNvpEELd65GEjCVSUPDj/SNIWf71HVx8Jd7WXQ4CrckMyWLjqs1KPMSwpaZA7Np6hnpCQVE5AAyTzqD8S4SN36ljupiOT9fLH/AA0wxLtQA8/ddg+FdX1tW7O94zfvBalro0aNQa7mu2Iw9KlsxIzZdffcS00gEAqWogJHPHJIHOmVTNidwpaQuXHpdLSSM/a5oJH/AIYWP79UK1SRdlFI7/pKNj/xk6a3ixAVvRt2k4V0vMqSD2B+1IwdTeCYWzEJCx5t/q6onTPpLV4MYm04b2r3uLnK2mdt/BTNJ8NqyQqr3bge7cOHg/661H/7dNDb/bmnWTT34VHrVbU2+sOOB59Ck9XxSnoCU598DnAznGrro0+io4YjdozXMq/pNieIMMdRLdp3WAH2CNKrxZR1P7D10pGS07Ec/ISWs/3E6auqfvZTlVXaK64TaOtxVKfW2n4rQgrSP4pGpGjfsVDHcCPNV9wuCk1CcNR8EsNxPrVHWlBGOR0VDo/w5+mkdp17DOGv+Fe7qKhJW7CXMDSB3JLSX0Y+qyR+WkokgpCgcg++oTpLFsV7/HzJ9V2X4bTB2GyR7w+/1aPYo0aNGfb46gF0NXFVBiV7YyVPdrkSnSqFV3ltsyXSlEptxlklCQMkuZB6cA9yOM5Ck1NVxlTkcPJSpQaOVYGQkHAyfhz0j8xqF1P0btqELyb8TYOp6RzjZtexvxuBn9bjwXOrrF3TviNYarKarB/RSkFr1ICnUskYLIWeQj5dwOAQONMexNjbdvvbmm3RSrml0iQtoonNyWkPtIdbJSsjBQUpPT1DJOAoanaL4WYy3EPVG9lSIyuemHBCCofELUtQ/wBk6dhrtyq0OHVre1Fo4ag7isztNrddQ00hTji1BKEJGVKUeAAB3J+Gm/YXh6vm42m5lUDNuwljIMxJVIII7hkYI+iyk/LWgqTbu0+zsL7c65T6dJCDmZOdDst0Y5CB97nH3WwAfhpW7keJqS6pyDYlODDeSP0jORlavm212HsQVk/NI1nZA1TkYdTUg2qp9zwH5fyU/D8LVrpYAmXNWnXccqZS02nP0KVHH56r12eFyYywt+1rlblLSMpjT2fLKv8AvE5GfqkD5j2SVbvq9K1IU/U7qrEhSjkp+1rSgfRCSEp/IDXbb+4F70GSl+lXVV2CnshclTrZ+ra8oP5jWLt4JN1Xh7uz1JA471GXPb9atisOUiv05+nzWxktOgcg9lJIyFJ4PKSRwdWrbLaW8L+CZVMiIiUvqKVVCWSho4PIQACpZ7jgYyMEjTUtjdOx9zKU3Rd34EGLKgf5VHnp6kNuhHqUjj1IUpKcFAJC+wwrpGqxuL4gbhqSzSrJQm26GynymPKbSJC0Dgc8hsYxhKOR+8e2iwSf6ajj/qufdp0A18VfqR4WaEhhP6XuupyHfxGIy2yn+Cus68lweFmKY6lW/dj6HgCUtz44UlR9h1ox0/XpP01niRc9yyHvPkXHWXne/mOT3VK/iVZ1abO3k3Eth5JjXDIqEcHmNUlGS2ofDKj1pH9VQ0XbwSravDndl0Vgo/cHbW8bFdJr1JWImcInRz5sdXOB6x90k9gsJJ+Gqk0stuJcSElSVBQCkhQJHxByCPkeNbD2+8Qdl3QwKdc7aKBMcT0LTKUFxHQc5/aYwkY7hYA5xk67Ls2A27utP6ToLqqMt71Jcpq0rjL+YbOUgfJBSNZ2L6LZ+EsmHWUj7jhv/O9Zcvi+rjvEQ2qzKaESCgIiQ4zKWY7IAx6UJ4zjjPsOBgcarGtIHwtFE1th3cCOkOE9Cf0ZhxYHJwPO+GltvzZVv7f1+n27SJs2dMEX7ROfkKT05WcIQlKQOnASonJP3xzrUgjVMqqhqmNM0/mvNsKmz0biQZ95VcU6LBcTJjBbZLbzyCCgLWPuAEBXIwcYJHvP72VuDcO59YqlMlNyoKyyiO8391aUsoBI+I6urS7suhfrLc8GhipQqcqY6G0vy1FLaSfb6/AHGTgZyRqRcSyyVoYeL7DZKW3OnBWgcJVj2yADjUdiLrMDef55rsHwYhe+oqJdnstba/NxB8mo0akrmolRtyuSaLVmkNTYxT5qEOBYHUkKHI+Sgfz1G6iCCDYrvscjZGB7DcHMEbwVNWEyZF+W4wE9XXV4gIxnjzkZ/u0yvEer7d4m7ApiOSg09SsDt1zVZ/uRnVU2Egmfu/b7fSVIZdckL+QQ0sgn+10j8xq11dRuPxxQ46R1s0ooSpXcANRVO5/8RYH11cOibdkyy8Gk/QfyuPfEyYOq4YuDb/Un2WotGjRrK56jXy8228ytl1IW2tJSpJ7EHgjX1o0IWWvCGs29uJem3k5SlFKVBKV8BRjuqaWf7QcSfonSsr9LcodeqFFd6uqBKcjZUOVBCikK/MAH89M/dhf8m3isot4E+TTKsW3ZCyrpQEqT9nfz/VHQ6fmRrr8UtvmlbjJqzaMMVmOHc/8AXNgIWP8AV8o/VR1npVF1ojqh+4D66HyC6B8Nq4Q1klI4/OLjvbn5EnwUJZlH2zRb7FavK5565Ti1j9DwGf2g6VEDqWAeFABQOUd8Z41bqHOse9qPcNl2pZLVGkmmKlwJLqwuTIdaUlQQpXKhk4/GrI6u2lvYLtksTpb17xKrMjIaSYseCvp81fVylRykjjBB6k9j3yNM+2rsvCrRX420G21Po0EEocmhDalqPzcWUIKx7g+YRx+dagIIAy7gLk+yumMxSte5wL7gghz3hkTDe4yFtq2mYced0hpCBJiKQOy08f4j+/Gq3pgXXQa9btWXDuOmvQZruXulYT0rBPKklBKCM/unA7captYY8qV1j7rnP5+/+/8APSuHyFrjG5c++L+DCqp4cYp7ODey4jMWJu034XJF+YWhfBRcKC7X7OklKkOpFQYQoZB7Nug+3byuPkdJO/aRNsi+a3bcaRIjNRJakthDqk9TR9TRODyShST+eu/Z25f1S3LodbW6G4zckNSiVYSGHPQ4T8cJUVfVI01/Grbf2W5aPdTDeG5zBiSCBwHGzlJPzUlRH0b1L6juXGrmfDwRrGfsfz7LPaiVOKWolS1HKlHkk/EnRrjUhb1Eq9w1ZqlUOnSJ814+hllOTj3JPZIHuSQB7nWqhwC42GZUfo09dy9mKfYuyzVcqDrj9yiQ0iQpt0+QgLUfQkY5wMDPucnUHtFtpQavZ1Tv6+qtJpttwF+WlMYftH1gpBJODhOVJQABlRJ5TjnNjonrsOmbIIjra/cOaU+jTj3Q2wthrb5ncXbqqy59DLgRJYlD1s5X0ZGUhQwvAIUD3yDjXbbtr+H+Rb1NkVq/K5FqbsRpcxlselt4oBWkf5OeArI7n6nRZBw+UP2CQMr3vkRySX0adW+211mWVBoca3KrVpNcq0pKW4s91AwwQR1qAbSUHrKB6iPxccHFja2m2ipFWpllXBc9VfumpsoWh2KcNJUrIT0+gpAJScBRJ+mRosb2W4wuYvLCQLW38dB3rOWu2JKkxCpUSS9HKvvFpwoz9can9zbSk2Pe1QtqTITJMVSS2+lPSHW1JCkqx7HBwR7EHk99Vo8DJ1hMXtfE8tORC0l4LbfL1Rr96zcqLSBAZeWc5Jw46ST7gBrn+kdJDc24jdl/1u4erqbmS1FgkY/Ypwhr8+hKfz1o+qk7XeE1qL/MVSpxg0cnpX58rKljI/Ehsqxj/Rj66ybrY5ABS2InqYIqffa57z+Fe2kNFc1C8cN+s/X2/v1b7Zh0afXYsK4Kr+iaY8VIfl+WV+X6T08Ae6ukfAAk5GNQNIj+TG6lAhbhyfkPYf4/x0ybVn1bb62U3SKFTnna6ktUudLWlaoyWlHzCGSMkLBHqyBwn4gGDqXiWbkPz+F6J6A4NJgvR9pItNObgXAOY7IuQRcNBfaxOosdE5pNm0m5rZi1yux2L+lQx5LE6iSUx3J7Q4/bftEp6knPZZPy5IKL3Sm0Z6rMU2j2Wu1TASpElh/P2h1aukgrJ5wEgEcnPUT76vlpbgIvuI9bl31pyhVULL9FrUI/ZxHX04LSukj0nGcE4VkjIUEEp6q1KbV6g9U6lLdly5BCnX3fvrwAAT+QA/LRUyMcwbG/uvl9/vmpzo7h9XBUvbVE9jQXdsja0sBZhGv7QWnK1rJxeEmlhd0Vq4HsoZgQQwFq4Tl1XUTn4gNf7WvN4UQu69570v1zqU0UuFrrHb7S+VoH1Shrp+h1Ih/+TzwmzqgVBmp3KClj1YUTIHQgpPxDCS59QdXDwhW2aHtBHqDzfRIrUhc457hvhDX5FKAsf19W7CYv02FvkOr7AeZ+2S5Z0vrhW4zK5pyb2R/5y87lOLRo0aaqvo0aNGhCTHi/tH9YtrV1hhvrl0BZl8DlUcjpeH0CcLP/AGeqtFfVux4ZI8tJMi4ba9Lw7uOLZThXbuXGSFYHdRx7a0a+00+w4w82lxpxJQtChkKSRggj4aydt4+7sb4hZto1BxaLdrKkNsOuE48tSj9mdJPfpUVNKJ9+pR4A1JxxiuoX0x+ZuY7t49e9L0VZJh9XHVR6tIP536FKtRJaJbwT05T8/hp17wzrjj0G1KVZyaixab1IZcjqpwcBfdOepK1I9ROOk9J7lRJye1S3yso2XfDzMZropU8qkwMDCUpJ9bQ/qE4x+6Ua+tqbs3BizmLUtCrIQJi1+RGkhstoXgqUpJWPSeCcDgkk4JOqIwGNzonXF8svzeu+Vbm18EOI0+y5rQXWebNsRmSbGxbbhlnop/cOLV4exNusXmt/9O/pVa6eiSoqkoiFtXUlwn1Yz08HkfswcYxpOy2UyY6m1HGeQfgfjp3yqKxQem9d7Kg9V6w6M0+hF1K1uY5HmBPoSgH8I9A9+oq6dQW7FsR5dBp+5lBpzlPpdZCVTILien7LIVnKkZA6m1kEggY9xwrCVJWOvtjIi2W+3EqNo5qSeB1BUgOjmLgXAWjLnXJYzed9nabQyNykW82ptxTTicKHBGtW1n/2n+Exqb/P1Slxg8okZV50XKXDgfiW2FEf1x9NZuqUMSUdScBxPY/H5aePgtr/AJc+v2ZMx0PoE5htQ4Khht0fPILfHwSdSlLUNmHPeuD4z0VqOjmIupZc4ZQQx3Hkf+w3jxGSzhqYtK5q3adTcqdAmmFNWwpjzghKlJQojOOoEA8DnHHtr0bkW8q078rVukEIhS1IZycktH1Nk/MoUk/nqv6WXPyHwyEXsQtEXLJkzPBdSpcyQ9JkPVFa3XXVla1qMx4kqUeST8TqH2lue1K7s9V9qrrrrdvree8+FPdSPKx1pcAJJAyFpOQSnKVYByM6gKhuLRJHh3p+3SIlRFVjSS6t4to+zkGQ45wrr6s4WPw986Nmr7s+h2/V7Uvi3lT6VU1dYlR20l9okJBSTkKCfSlQKTkEHg542vmpkVLDNH2hbYAN9NNCnDFp1uUbws3TSaHXkV6PFbkIenIa6GnHz0qw33BSOpAyCeQefYKbwsWpHuHccVSooQadQWvtrvX90u5w0D9CFL/7vXbuhudbcmwGNutvaRKp1AQ6HJLso5cfIX14HqUcFeFEk54AAA14Nq9w6LZ+3N40R6JUFViux1sxn2G0FtA8pSEdZKwRhS1HgHRcXC2kqIHVMdyNlg8LjcFU9zrrkXrfFUuKQtXlyHSIyFf5phPDaMe2E4J+Kio++rn4c7hsu2rqiKuKgSZVUkzGm6fNTy3EC/R19BUM8q+9gkAcc6WNKnSaZU4lShLDcmG+h9lRGelaFBSTj35A1oOTuxs/ctWp14XZadWTctPQjCI562nFIUVIx+0SlQCiSOsA+xyANYGt00o3B8pmc8B1756c/FL3xKUGs0PdeoLrNRFScqSEzGZAb6MtHKEoKRwCjo6fmAD741A7Q23+tu5NDoS2+th6SHJIIyPJRlbgP1Skj6ka+t274mbg3o/X5McRmg2mPFYCurymUkkAn3JKlEn4nTi8FVvIEmv3lKCUtx0CAw4o8AnDjp+WAGufmdZtcrMUTKmvszNt7+Gq8njUuT7TclHtRhz9nAYMuQkdvMc4QD80pST9HNIikxfPe8xxOWkHkfvH4f7/APjqavirPXpf1ZuEk+TMlqW2ojBDQ9LafqEJSNcIQllkJQk9KRwBphW1YYC1up+y6T0I6Gv6QYgcRq2/27Tlf95GgH/UfuO/Tjb105qLIqEdqoSXI0JTqBLkIQVqZaKwFrAAJJAPHHJIHvrTD9GakVtW4tvPwrio9Bov2a3KVTwVKbfCekhSR7jJ/pYI9OUDNYipj7Ube0qe3b8S6YdeOa7PSpLkfySMIjtnkYyruodKiCOCodMJVre/RcB7cfZ64H26W2CqdED3S/BxyUrSrIWgZJ6V5xwR1g5DWJnUjMXORPEcDwPuur4jVDFHgsdsNu5jXGxY65Ac11u1GTawJ1aTbM2Vduq3oVA21p0uuRXFXZX5ipjfWVIMWKO/UgYTlZIOCOOvjHRqB29tt27rzptvtJV5cl3MhQ/AwnlxWfb0ggfMpHvrqvG5qvdtcXWa2827LU0hoeWjpQlCRwEjJxySo/NR+mnBtSzD2v2mq26FbZSZs1gIpzCuFLbJ/ZIHuPMXhRIz6EpV7HWtLT/q6hscYy/PNSOKYlLguEvnnd/Vdew3Bx0DeTR9bX1KgfEnLcvvd62tp6C55ceEtDT3lYw264kFRx/1TCer+0oe2tR0yFGptNi06E0lmLFZQyy2nshCQEpA+gA1nXwe2nNnzaxunXyp6ZUXXWYbixjrKl9Uh4DtysBA+HQsdjrSWrvibms2KZmjBn3nVcBZc3cd6NGjRqLW6NGjRoQjSj8UG2xvyyDMpkbzq7SQp2KhI9Uhsj9ox8yQAU/0kgcAnTc0aWp53wSCRmoWCARYrNm2FZi737SvWZWpaU3XRG0uRpLmep1I9Lbx9zx+zc7nkK4Kk6S0uPPpFVdiyW34NQhPdK09XS4y4k+xHYggEEH4EHtpr+ICyqztvfTG7ViJ8iKZHmz2kJ9DDyjhRUkd2XckK+CjkH1DpmrypVH3ospvcGymwK9FbDVRp4I8xZSAS2of6RI5Sr8aSB+7hHH8MbM0VtMOydRwPD2/0r50H6TChk/Q1R/puORO4+x38DnxVIsKo2bHZmXlfU6dcNcYeS3EpT6i4XyBlLq1rJ6kjkerhOOyiUjVggrm3+6/uNuZNMOz6Wo/Z4iMpQ+sceSynurnhS+6j6QRg9CcHCvUgHpPKF5HbuDggj4HkH6afdqbpXZeNTplsWdadBpSo7Q/bOhT7cNpICVLSAEBAGQAOe4Hz1Wqd7Xdl30tqeavuN0c1PeogFyb3cXBvVsAzDMsr8QCRzySkrNv1d5FQuCDadWptCDxW35zKylltSvSOtQHUBwMjIHufc9NgV02pfFKuVDS3DCd/aoQQC40oFK088E9KiRn3A7aZm8+66pwbtOkTlVOkxlJFUmqUGzU+k5W0CgAJaOCCpP3vb0j19127UQKxTadWLWS1QavU4hmfq1NkpCiOCrylEgpxn7qhjkfcwRo6oh5MJuR+ZbvzJJyVkNTRshxmENZITs3JNgALFxPaB1O1bIfMQVUPFDKoFzVCjX1bUxEhiawYc1GOlxh5s9SA4g8hSkqUB7EN5GRyUvq0KDayUnoWcYPIUCP8CONeGTS2V5U0S2fh3GncWINd/yZLlfSv4UVzZnVOGHrGn9pIDh3HIH7HkV1WlRXriuWBRGHkMLmPBsurBIbT3UogcnCQTj3xqz0awoVxxETbbrEt9laZjYbmQkMul9iP56UgB1SelwcdRUOkg5B4JrFPFXotTjVSmuqalxHUusPNEEpWk5BAPfn2Ix8dScy9K9/MNtQabH8iSyYkSChho/aG/LeWUJHK1Iwnq9gkAYAxp62Rr/lN1y6fDZcO7FfA5jr7wR9L258VKydvU0anip3NUJEOO3T2Zb7MZhDzwcekvsttI/aBBGGFLKyoYHGCdcT7IotGYRUK5ccpFLmPtNU5+LTg444hcZqR5riFOJ6AlD7QKQpRJKgOBkwdNu6rwWWYwEOTDahiEYkmMlxlxoPLfSFJI5UHHFKCuFDOM4JB9LV+3EmTJefVT5nnPIkJbkwGXG2HUICG1tIKelHShKUgAdOEpBBwMbZpsJKSw7Pr6j0XurVmUq3mzFuK4XIlSdcmIjhiEXo4+zvOsZcX1BY8x1laR0oV0jCj3wKRq1wrzusRHEJcbkuqW+pqa9FQuRHU+SXi26RlHWVKJOeCSR0kk6hGKU8rHmqS2PgPUf939+k3TMj+YqQpOj9fizmjD6dzhxsbeLidnyUedaUeuqiWJsKxYMCSX7jqEFRnBjkRFP8uBxY4C0pUUBIyQUgnA5KNjQmI+ClOVD8SuT/AMNT9k27Nuu5oVv0otpekrKfMV9xpKQVKUcewAPHucD30xkry47MQzK7D0V+F7cOa6sxl4sBctByA1O070b9VExY5UtqLGZKlrUG22091KJwAPmSdOim2VYVqJjWzuHJdFxV1gKD7RwzSUknoPX26ipOCr1Dgg4SSVeKBZW1FYqq7Qpl21n9PEqaZmPso+xvvJBygDpyRwccjPspXGZO3G373RK2kvlh4XDSA5+i6qhBdUz0AZS6r3bI6cKOAoFIOF9JKEUWye0ASdN4vvHer1X1zHxNjg2oo4xdwDdhwZo17QRmxp1Az48DCUyZdOz96m2Kv9nlUKe6EPsy8/Y5LC1dKnk5z0EA+rg/BQUOk6qW5KaFAvWtQbOmLVQ3HEJCWnSWXMAKKQQfWhK89Oc8jjsDrvrd61mZZLVkVZuFORTpX+Tzl5ceaQj0+WhfunjAV+7x8CI6xrWqt43GxRKS3lxfqeeUMojt55cV8vgPc4Gknu2rRszG7iOSlqSn/Tl1bVkNcAQ4j5XAEEPI3HLvFyOCsOyFguXzdITKbUKLBIcnL9nP3WQfir3+CQexKcyO5lWmb57v0+wrXdKLbpTiuuQ0PQAn0vSR7EAHy2/YlWc4XxL70XXCsy24+zG2/nSKtKKWai9H9TxU5jLeR/nnMjP7qSAMZT0tXw97ZMbcWgES0MuV6eEuVF5HISRnpZSfdCMnn3JUeMgC74VSDCqb9Q//AJHfKPX2/lcY6U4+7G6y7co25NHr3nysNyv9DpcGiUeHSKZHTHhQ2UsMNJ7JQkYA/wCOvZo0aZEkm5VfRo0aNYQjRo0aEI0aNGhC6Z8SLPgvwZsdqTFkNqaeZdSFIcQoYUlQPBBBxjWSryty6PDvfqbutMuTbVmrDTjLqyUdJORGfPJBBJ8t3kgnBySQ5rvXmqtPg1WmyKbUojMuHJbLT7DyApDiCMEEHuNPaKsNO4gi7DqOP8rRzdpZ4u+1rf3ct5W4O260ipn/AN5UxWELW4BkhQzhL3zz0rGCDzkpBDkyDJdShyTDkI62HUgqbWnOUrQocEe4KT8wdM++9urw2RuFy+dtpMiVQwP8pYWC8phvOSh5Pdxkc4X95I5JGCs2CHJsHf2CHojjdt302zlxhWFeeAPy85A/eGFpGMgDAMfi2AhzTVUZu0/Ud/5/PROi3Tc0rRR4hmzQO1sOB4j7jmNFttKza6ryYl3dPZi0yA2qX5TiSRJcRylrjjvzg/e6QkA9Wuu6KvWNydw/tKWz9rqMlEaCweQw31YbTx7JBKlEe5UeNeK8rUr9oVP9H1+nrjLJPlOj1Mvj4oX2P04I9wNd+290Czbtj3B+i2amphC0oaccLfSVDBUlQBwrGRyCMKP1FWBtaN+Qvn+cl058bZC6vpj1jyyzMxs8cjp2ja5J3J77gUtNHplMore3sa7rSpkNMZ2RFczPjPJJDih0+oE8EgY56iSNJmn2nAvCu1xqxZDyY0KIJsWNUlDz5DYA8xIKBgFKiEgHIORlXvqXrdRtQtVS8LIvCt0CryVKXNo8sKK5KnFYV0OJOFDKlK9RWR39ONT2wVrybaqMK/rknt0GlrP2SGy+nDk5TvpSAnuEZwoe56erhIyXbrTSBtsvDId/oVWaYyYVQSTbZEmgBDgXP+YgsJIJOm0zIgknS4UzVErDtv8A6wN0qaukdZQZgZUWgeByrGAMnGe2eO/GvCtK21FC0qQodwRg6Z2/dRrlRv1dilLcGkQXWYtNgxkdDPStKehZA7nCwPgnBAA5Jv259jvXTvJTpUWv235MEQmH6e7OxLS2lzzFDyuk90r4BPOdI/prkhm4geOfspf/AO+2NkTqpoDZGufkSbNGzsg5Zk7WegB4rN5Q2rlSUn5nXICUdvT9ONPmj0+jz/ErddPVSaeuC3TnUtR1RkFpC0NsAqCcYCurq578nXZYVlUyibM1w1iMw5c1Wt+VPbbebCnIrCWilvGfuKJWFZ4JJx+DjIpnuJF8hf7e6bPxqgga15gAc4RkCwv27nh+0A3PukMlpxSQtLS1BSukKCSQVfDPx+WvXW6PVqHLbiVmnSafIcZS+hqQjpWW1EgKweRylQwcHjT02diUu4NrLbVVZzMNi2bp80qeHC1KyttAPtlx9HJ+GNKfdmPXo24lZTcaHkTXZK3kBbhcT5K1Et+Wo90AcDGMYIwCCAm+DYjD+NlJUeMmqrpKSwGxtXvqbGwtpusTra4CnrBsGBc9mM1uA7Ml1SHWo7FSgYBQYq3EglAA6vuqyVE49K+BjOpm47oes3xGrqsyB5FNhdMJplqIGQIRR05QAB1BKipQPOenpBxjFf2Eu1m1b6QmoSAxSam2Ys1xS+hLfctuEjthXGcjAWo+2vTcu4bU+26haNciNXYIchaKPXHHlNPobBIStR6crVgJz2Cuc57lZr2CIEGzvUe9/qoyppqyTEZI5WdZEWkcCGyWDrE5XaW6XDtk3F1PPbZ0hm62Lvpl70Biz0y0TkyFS8PMhKwvykjGCcjpGSCPcEjBou5F2Kru5NZuSiPyoTMshlpba1NLcaDSWz1YwcKCc9J9iAe2qeUthRcUlAI7qwP8dM3bPaGtXQ2KtWlqoVvoT5i5LwCXHUAZJQlXZOPxq49wFaTBdMdiJupv+cE9fHDhQ/V4hPtWbsi4AyuCRYfM42H00GaqdhWfWrzraaTRI4PTgvvrBDUZB/Es/kcJ7nHHYkM7cO96Fs3bq9vtvT9uuyV0pnTwgOLZcUMAkDPU8cgIaGQnIJByAuPvHdeLT2GdtdiaYt1x9RaVUYrZW48s8KLOeVkgZLyuABkcYUm+7B7GxLNcbue6FN1G515WgFXW3CKvvFJP33Tk5cPxIT3JVcsOwiLDWCorM3HRvHv4D85Hk3SfpbPjT+ph7MQ3bzzPoNBzOa8/hr2bctUfrldyFP3PLCltNOr8wwgvJUVKOep5eT1KycZKQeVFT00aNaVNTJUyGSQ5qqNaGiwRo0aNILKNGjRoQjRo0aEI0aNGhCNGjRoQggEYPI0g93vDxAq8pdw2BIRQaylfnGMlRbjurHPU2U8sLzzlPGfYElWn5o04pqqWmdtRm3r3rDmh2qyhSd4a9bzirE3ztR2pRSAC8/HSXwkHAWU/ceSP9IggjH4lak5u01s3jTV1zaa6Ik1juqBJdJLRP4eojrbOPwuJz8xrQt2Wxb910tVMuKkxalFPIQ8jJQf3kKHqQr5pIPz1n+7fDXU6RU/05tfdEiDLbyW2JL6mnEAkEpRIb5xx91QOeMq04ngw7ER/UHVv4jT+PJSeF45iGEOvTPy3g5g949deaU1z21cFsSBHuGjy6cpR6UqdRltZ+CXE5Qr8ideCVLmS2GWJU2W+0wClhDr6lpZBxkIBOE5wO2Ow+Gmkd3t3rAbNN3Ns8VeBjoU/KZDXWCe3nthTK+Pbpyfc6+2ro8Ot4DM+m1CzZrnp6mWi22D8R5XW0B81JGoWp6K1cY2oe23ln5ey6Lh/xJppLCtiLXDe3MfQ2I+pVNrN8VKu3fR7nrkSJJl01bHUGQWftKGnfMAWT1AKOSOoDsRxxqQj3zDkb1tbgVSnSExvtQfXFYUlxxPSx5aQkq6QcEJPOONW5nZy1LgHmWTuhSqgn2acLby8/MtrGP8AV14p3h8vxlZ+zyaFKR7FMpxJP1BbwP46h5KWsjd22m97+IU5BjXRydmyyUN7JZvbZrtQL2H0UZYN+Uuj7x1a8ao1LVBnKmFKG20qcAdcCkAjIHAAB5/jrvg7pNP3jdlfrcaa43WKW9T4TLAQTHQT+zSrqUAABkqIz6iSBzrqc2N3HSrApURfzTObx/eRrsY2J3Gd+9BpzH/azR/+oOtQ2qAsGnW+i3lk6PSOMjp2XLQ35hkAbi3r3KsW7dqqVYdw2i9TUTI1ZLSw4p7p8haOerp6T156UcZGOn3zr4u29a1dVJpMCtJhvqpbflszA0r7S4nGMOLKiFdgew5GfjlgQ/DzdHR5tWr9Dp7Q5UpCnHsD55Sgf364esrZe2D1XXue3Pea/nI0BxGT8i22HHB+RGlYaCtnGwxpKTqOknR2mlM22HPvtZAk3sGkg6C4ABzF96TalJQOpRCR8SdXuytp73ulTbrFKXToKuTLn5ZTj+igjrVx2wMfMan1b0bW2e4lrbvb9U6cD0NTZuG1KJ/dWrreP9XCdcKY8RG7nokeZa9Dd+8khUBopzz6eX3Mj2PoPyzqap+isoG3VODBz/L+SrOJfEouBZQxeLvYZfc9ylpX8j2zyiurS/1wupjlMVtKVpYcGO6clDWDg5WVLHdI9tV4/wArviGkpykUC0CvIOFCKQPf2VKV/BAI/AdM7bTw4WVbAZl10G5J7YBAkNhERs/0WRkH+2VfIDTqbQhtCUISlKEgBKUjAA+A1MRS0eHt2aRt3f5H0Huud11fV4jJ1tU8uP5puHcFSdqtsLX26p6mqPGL095IEqoSMKfe+Wfwoz+FOB7nJ5N30aNR8kr5XF7zclNgANEaNGjWiyjRo0aEI0aNGhCNGjRoQjRo0aEI0aNGhCNGjRoQjRo0aEL5cQhxtTbiErQoYUlQyCPmNUG59l9srhUtyZacKM8okl6D1RVE/E+UUhR/rA6NGlI5pIjdjiO5YIB1S2r/AIULWlBZpNy1WIVZKUy2WpKE/LACCR9Tn56Xd0bXXFZAU3B3FqQSgEgRW3Yw4/qvnRo1MUeJ1Ujwx7rjmB7JN0bRml1IvW/IbymEX5dZCf8A5zJ/w69SVu1W9rllCO9uDc7fV7uVSS4P4FwaNGrPM1rYi4AX7gkBmUz7e8OMm60NT6tfz76OFFLlPLjn5LW8cd/hphW94Ytu6eQqpv1msn3Q9KDLf5BoJV/FR0aNVGoxSrLi3bsOVh5JwI28Ez7Wsi0LWGbftumU5zGC6zHSHVD5rPqP5nVg0aNRjnuebuNylNEaNGjWqEaNGjQhGjRo0IRo0aNCEaNGjQhf/9k=" alt="Хөвсгөл Политехник Коллежийн лого">
+    <div class="topbar-name">
+      Хөвсгөл Политехник Коллеж
+      <span>ОНООС · 1973</span>
+    </div>
+  </div>
+  <div class="topbar-credit">
+    МТ Хичээлүүд хуудас<br>
+    Created by <strong>3ё л. Отгон-Эрдэнэ</strong>
+  </div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+
+  <div class="hero-label">Мэдээлэл Технологи · Хөтөлбөр</div>
+  <h1 class="hero-title">
+    МТ<br>
+    <span class="outline">Хичээл</span><br>
+    <span class="accent">үүд</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Мэдээллийн технологийн мэргэжлийн хөтөлбөрийн бүрэн жагсаалт — 
+      суурь ойлголтоос эхлэн хиймэл оюун ухаан хүртэлх 20 хичээл.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hstat-num">20<span>+</span></div>
+        <div class="hstat-label">Хичээл</div>
+      </div>
+      <div>
+        <div class="hstat-num">6</div>
+        <div class="hstat-label">Чиглэл</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Доош гүйлгэх</div>
+</section>
+
+<!-- FILTER -->
+<nav class="filter-section">
+  <button class="f-btn active" onclick="filter('all',this)">Бүгд</button>
+  <button class="f-btn" onclick="filter('tech',this)">Технологи</button>
+  <button class="f-btn" onclick="filter('dev',this)">Хөгжүүлэлт</button>
+  <button class="f-btn" onclick="filter('data',this)">Өгөгдөл</button>
+  <button class="f-btn" onclick="filter('mgmt',this)">Менежмент</button>
+  <button class="f-btn" onclick="filter('sec',this)">Аюулгүй байдал</button>
+  <button class="f-btn" onclick="filter('ai',this)">Хиймэл оюун</button>
+</nav>
+
+<!-- COURSES -->
+<section class="courses-section">
+  <div class="section-header">
+    <span class="section-title">Хичээлүүд</span>
+    <span class="course-count">Нийт <span id="visCount">20</span> хичээл</span>
+  </div>
+
+  <div id="courseList">
+
+    <!-- 01 -->
+    <div class="course-item" data-cat="tech" style="--accent-color:#4f8eff; animation-delay:.05s">
+      <div class="ci-num">01</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-tech"><span class="ci-dot dot-tech"></span>Технологи</div>
+        <h2 class="ci-title">Мэдээллийн систем</h2>
+        <p class="ci-subtitle">Information Systems — байгууллагын мэдээллийн дэд бүтэц</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Байгууллагад мэдээллийг цуглуулах, хадгалах, боловсруулах, дамжуулахад ашиглагддаг иж бүрэн систем. Техник хангамж, программ хангамж, хүн, процесс, мэдээллийн нэгдэл. ERP, CRM зэрэг аж ахуйн системүүдийн бүтэц, үйл ажиллагааг судална.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Мэдээллийн системийн төрөл, ангилал</span>
+          <span class="ci-topic">Байгууллагын үйл ажиллагааны автоматжуулалт</span>
+          <span class="ci-topic">ERP, CRM, SCM системүүд</span>
+          <span class="ci-topic">Системийн нэгдэл ба харилцан үйлчлэл</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">ERP</span>
+          <span class="ci-skill">CRM</span>
+          <span class="ci-skill">Database</span>
+        </div>
+        <div class="ci-level">Суурь түвшин</div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="course-item" data-cat="tech" style="--accent-color:#4f8eff; animation-delay:.08s">
+      <div class="ci-num">02</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-tech"><span class="ci-dot dot-tech"></span>Технологи</div>
+        <h2 class="ci-title">МТ Тусламж &amp; Дэмжлэг</h2>
+        <p class="ci-subtitle">IT Support — техникийн дэмжлэгийн үйлчилгээ</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Хэрэглэгчдийн техникийн асуудлыг мэргэжлийн түвшинд шийдвэрлэх, IT дэд бүтцийг тасралтгүй ажиллуулах чадвар эзэмших. Helpdesk систем, алдааг оношлох арга зүй, хэрэглэгчтэй харилцах ур чадвар.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Helpdesk болон ticketing систем</span>
+          <span class="ci-topic">Техникийн алдааг оношлох арга</span>
+          <span class="ci-topic">ITIL үйлчилгээний менежмент</span>
+          <span class="ci-topic">Системийн засвар, тохиргоо</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">ITIL</span>
+          <span class="ci-skill">Helpdesk</span>
+          <span class="ci-skill">Troubleshoot</span>
+        </div>
+        <div class="ci-level">Суурь түвшин</div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="course-item" data-cat="data" style="--accent-color:#ffd166; animation-delay:.11s">
+      <div class="ci-num">03</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-data"><span class="ci-dot dot-data"></span>Өгөгдөл</div>
+        <h2 class="ci-title">Өгөгдлийн загварчлал</h2>
+        <p class="ci-subtitle">Data Modeling — өгөгдлийн бүтэц, харилцаа холбоо</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Өгөгдлийн санг зөв бүтэцтэй, оновчтой зохион байгуулах арга зүй. ER диаграмаар харилцааг дүрслэх, нормалчлалын дүрмийг хэрэглэх, SQL болон NoSQL өгөгдлийн санг зохиомжлох ур чадвар.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">ER диаграм зохиох</span>
+          <span class="ci-topic">Нормалчлал (1NF, 2NF, 3NF)</span>
+          <span class="ci-topic">Реляц болон NoSQL загварууд</span>
+          <span class="ci-topic">Индекс, оновчлол</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">SQL</span>
+          <span class="ci-skill">NoSQL</span>
+          <span class="ci-skill">ER Diagram</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="course-item" data-cat="dev" style="--accent-color:#00e5c0; animation-delay:.14s">
+      <div class="ci-num">04</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-dev"><span class="ci-dot dot-dev"></span>Хөгжүүлэлт</div>
+        <h2 class="ci-title">Вэб сайт хөгжүүлэх</h2>
+        <p class="ci-subtitle">Web Development — орчин үеийн вэб технологи</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">HTML, CSS, JavaScript ашиглан интерактив вэб хуудас бүтээх. Frontend (React, Vue) болон Backend (Node.js, PHP) хоёулааг хамарсан fullstack хандлага. Responsive дизайн, хэрэглэгчийн туршлагыг оновчлох.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">HTML5, CSS3, JavaScript ES6+</span>
+          <span class="ci-topic">React / Vue frontend фреймворк</span>
+          <span class="ci-topic">REST API, backend хөгжүүлэлт</span>
+          <span class="ci-topic">Responsive дизайн, хэрэглэгчийн туршлага</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">HTML/CSS</span>
+          <span class="ci-skill">JavaScript</span>
+          <span class="ci-skill">React</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="course-item" data-cat="dev" style="--accent-color:#00e5c0; animation-delay:.17s">
+      <div class="ci-num">05</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-dev"><span class="ci-dot dot-dev"></span>Хөгжүүлэлт</div>
+        <h2 class="ci-title">Гар утасны программ хөгжүүлэх</h2>
+        <p class="ci-subtitle">Mobile Development — iOS &amp; Android платформ</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Android болон iOS-д зориулсан мобайл аппликейшн боловсруулах. Cross-platform (Flutter, React Native) болон нэгдсэн хөгжүүлэлт. App Store болон Google Play-д нийтлэх үйл явц, мобайл UI/UX зарчим.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Flutter / React Native хөгжүүлэлт</span>
+          <span class="ci-topic">Native iOS (Swift), Android (Kotlin)</span>
+          <span class="ci-topic">Мобайл UI/UX зарчим</span>
+          <span class="ci-topic">App Store, Play Store нийтлэлт</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">Flutter</span>
+          <span class="ci-skill">React Native</span>
+          <span class="ci-skill">Swift</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="course-item" data-cat="dev" style="--accent-color:#00e5c0; animation-delay:.2s">
+      <div class="ci-num">06</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-dev"><span class="ci-dot dot-dev"></span>Хөгжүүлэлт</div>
+        <h2 class="ci-title">Программчлал</h2>
+        <p class="ci-subtitle">Programming — алгоритм, өгөгдлийн бүтэц</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Програмчлалын суурь дадал, алгоритмийн сэтгэлгээ, өгөгдлийн бүтэц ашиглах ур чадвар. Python, Java, C++ хэлнүүдийг ашиглан бодлого шийдвэрлэх, код цэвэр бичих дадлага.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Python, Java, C++ суурь</span>
+          <span class="ci-topic">Алгоритм, нарийн төвөгтэй байдал</span>
+          <span class="ci-topic">Масив, жагсаалт, мод, граф</span>
+          <span class="ci-topic">OOP зарчим, дизайн паттерн</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">Python</span>
+          <span class="ci-skill">Java</span>
+          <span class="ci-skill">Algorithms</span>
+        </div>
+        <div class="ci-level">Суурь түвшин</div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="course-item" data-cat="mgmt" style="--accent-color:#b46eff; animation-delay:.23s">
+      <div class="ci-num">07</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-mgmt"><span class="ci-dot dot-mgmt"></span>Менежмент</div>
+        <h2 class="ci-title">Бизнес Медиа</h2>
+        <p class="ci-subtitle">Business Media — цифрийн агуулга, брэндинг</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Бизнесийн зорилгоор цифрийн медиа, нийгмийн сүлжээ, агуулга ашиглах стратеги боловсруулах. Онлайн брэнд байгуулах, маркетингийн мессежийг зөв хэлбэрт оруулах, хэрэглэгчтэй харилцах.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Цифрийн контент стратеги</span>
+          <span class="ci-topic">Нийгмийн сүлжээний менежмент</span>
+          <span class="ci-topic">Брэнд дүр төрх, онлайн нэр хүнд</span>
+          <span class="ci-topic">Медиа хэмжилт, аналитик</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">Social Media</span>
+          <span class="ci-skill">Branding</span>
+          <span class="ci-skill">Analytics</span>
+        </div>
+        <div class="ci-level">Суурь түвшин</div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="course-item" data-cat="tech" style="--accent-color:#4f8eff; animation-delay:.26s">
+      <div class="ci-num">08</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-tech"><span class="ci-dot dot-tech"></span>Технологи</div>
+        <h2 class="ci-title">Мэдээллийн систем үүсгэх</h2>
+        <p class="ci-subtitle">Systems Development — SDLC бүрэн мөчлөг</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Байгууллагын хэрэгцээ шаардлагад суурилсан мэдээллийн системийг бүрэн мөчлөгөөр боловсруулах. Шаардлага цуглуулах, зохиомжлох, хөгжүүлэх, тест хийх, нэвтрүүлэх, дэмжих үе шатуудыг дамжна.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Шаардлагын шинжилгээ (Requirements Analysis)</span>
+          <span class="ci-topic">Системийн зохиомжлол, UML диаграм</span>
+          <span class="ci-topic">Тест хийх арга зүй (Unit, Integration)</span>
+          <span class="ci-topic">Нэвтрүүлэлт, хэрэглэгчийн сургалт</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">SDLC</span>
+          <span class="ci-skill">UML</span>
+          <span class="ci-skill">Testing</span>
+        </div>
+        <div class="ci-level">Дэвшилтэт</div>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="course-item" data-cat="sec" style="--accent-color:#ff4d7a; animation-delay:.29s">
+      <div class="ci-num">09</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-sec"><span class="ci-dot dot-sec"></span>Аюулгүй байдал</div>
+        <h2 class="ci-title">Мэдээллийн аюулгүй байдал &amp; Эрсдлийн менежмент</h2>
+        <p class="ci-subtitle">InfoSec &amp; Risk Management — кибер хамгаалалт</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Байгууллагын мэдээллийн аюулгүй байдлыг хангах, кибер аюул заналхийллийг тодорхойлох, урьдчилан сэргийлэх. Шифрлэлт, нэвтрэлт шалгалт, галт хана, аудит, ISO/IEC 27001 стандарт.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Кибер аюул заналхийлэл, халдлагын төрөл</span>
+          <span class="ci-topic">Шифрлэлт, PKI, нэвтрэлт шалгалт</span>
+          <span class="ci-topic">Эрсдлийн үнэлгээ, ISO 27001</span>
+          <span class="ci-topic">Галт хана, IDS/IPS, аудит</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">ISO 27001</span>
+          <span class="ci-skill">Encryption</span>
+          <span class="ci-skill">Risk Mgmt</span>
+        </div>
+        <div class="ci-level">Дэвшилтэт</div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="course-item" data-cat="tech" style="--accent-color:#4f8eff; animation-delay:.32s">
+      <div class="ci-num">10</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-tech"><span class="ci-dot dot-tech"></span>Технологи</div>
+        <h2 class="ci-title">Үүлэн хадгалалт &amp; Хамтын ажиллагааны хэрэгслүүд</h2>
+        <p class="ci-subtitle">Cloud &amp; Collaboration — алсын зайн ажиллагаа</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Cloud платформ дээр өгөгдөл хадгалах, үйлчилгээ байршуулах, багаараа алсаас хамтран ажиллах. AWS, Azure, Google Cloud, Microsoft 365, Google Workspace дашрамдуулан хэрэглэх.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Cloud үйлчилгээний загварууд (IaaS, PaaS, SaaS)</span>
+          <span class="ci-topic">AWS, Azure, Google Cloud үндсэн үйлчилгээ</span>
+          <span class="ci-topic">Google Workspace, Microsoft 365</span>
+          <span class="ci-topic">Cloud аюулгүй байдал, зардлын менежмент</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">AWS</span>
+          <span class="ci-skill">Azure</span>
+          <span class="ci-skill">Google Cloud</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="course-item" data-cat="mgmt" style="--accent-color:#b46eff; animation-delay:.35s">
+      <div class="ci-num">11</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-mgmt"><span class="ci-dot dot-mgmt"></span>Менежмент</div>
+        <h2 class="ci-title">МТ Төслийн менежмент</h2>
+        <p class="ci-subtitle">IT Project Management — Agile, Scrum, Waterfall</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">IT төслийг хугацаанд нь, төсвийн хүрэнд, чанартай хэрэгжүүлэх менежментийн арга зүй. Agile, Scrum, Kanban зэрэг орчин үеийн аргачлалуудыг эзэмших. Багийн удирдлага, эрсдлийн менежмент.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Agile, Scrum, Kanban аргачлалууд</span>
+          <span class="ci-topic">Төслийн хуваарь, Gantt диаграм</span>
+          <span class="ci-topic">Багийн удирдлага, stakeholder харилцаа</span>
+          <span class="ci-topic">PMP, PRINCE2 гэрчилгээний суурь</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">Agile/Scrum</span>
+          <span class="ci-skill">Jira</span>
+          <span class="ci-skill">PMP</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="course-item" data-cat="dev" style="--accent-color:#00e5c0; animation-delay:.38s">
+      <div class="ci-num">12</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-dev"><span class="ci-dot dot-dev"></span>Хөгжүүлэлт</div>
+        <h2 class="ci-title">Дижитал График 2D / 3D</h2>
+        <p class="ci-subtitle">Digital Graphics — векторт дизайн, 3D загварчлал</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Цифрийн орчинд хоёр болон гурван хэмжээст зураг, загвар, дүрслэл бүтээх. Adobe Creative Suite, Blender, Cinema 4D ашиглан брэнд материал, 3D загвар, визуализаци хийх.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Adobe Photoshop, Illustrator — 2D дизайн</span>
+          <span class="ci-topic">Blender, Cinema 4D — 3D загварчлал</span>
+          <span class="ci-topic">Рендер, гэрэлтүүлэг, материал</span>
+          <span class="ci-topic">UI/UX дизайн — Figma, Adobe XD</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">Blender</span>
+          <span class="ci-skill">Photoshop</span>
+          <span class="ci-skill">Figma</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="course-item" data-cat="tech" style="--accent-color:#4f8eff; animation-delay:.41s">
+      <div class="ci-num">13</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-tech"><span class="ci-dot dot-tech"></span>Технологи</div>
+        <h2 class="ci-title">Юмсын Интернет (IoT)</h2>
+        <p class="ci-subtitle">Internet of Things — холбогдсон ертөнц</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Физик төхөөрөмж, мэдрэгч, машинуудыг интернетэд холбон өгөгдөл цуглуулах, шинжлэх, автоматжуулах технологи. Ухаалаг гэр, үйлдвэрийн IoT, хотын ухаалаг дэд бүтэц.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Arduino, Raspberry Pi программчлал</span>
+          <span class="ci-topic">MQTT, CoAP протоколууд</span>
+          <span class="ci-topic">Мэдрэгч, actuator холболт</span>
+          <span class="ci-topic">Edge computing, IoT аюулгүй байдал</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">Arduino</span>
+          <span class="ci-skill">MQTT</span>
+          <span class="ci-skill">Raspberry Pi</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="course-item" data-cat="mgmt" style="--accent-color:#b46eff; animation-delay:.44s">
+      <div class="ci-num">14</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-mgmt"><span class="ci-dot dot-mgmt"></span>Менежмент</div>
+        <h2 class="ci-title">МТ Интерпрайс</h2>
+        <p class="ci-subtitle">Enterprise IT — томоохон байгууллагын дэд бүтэц</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Томоохон байгууллагын IT дэд бүтцийг цогцоор удирдах, бизнесийн стратегитай уялдуулах арга зүй. Enterprise Architecture загвар, SAP, Oracle зэрэг корпорацийн системүүдийг нэвтрүүлэх.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Enterprise Architecture (TOGAF, Zachman)</span>
+          <span class="ci-topic">SAP, Oracle нэвтрүүлэлт</span>
+          <span class="ci-topic">IT засаглал, стратегийн уялдаа</span>
+          <span class="ci-topic">Байгууллагын IT шилжилт, өөрчлөлт</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">SAP</span>
+          <span class="ci-skill">TOGAF</span>
+          <span class="ci-skill">Governance</span>
+        </div>
+        <div class="ci-level">Дэвшилтэт</div>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="course-item" data-cat="dev" style="--accent-color:#00e5c0; animation-delay:.47s">
+      <div class="ci-num">15</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-dev"><span class="ci-dot dot-dev"></span>Хөгжүүлэлт</div>
+        <h2 class="ci-title">Апп тохируулга &amp; Нэгтгэлт</h2>
+        <p class="ci-subtitle">App Integration — системүүдийг холбох</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Олон программ, систем, платформыг API ашиглан хоорондоо холбох, өгөгдөл синхрончлох. Middleware шийдлүүд, webhook, message queue, өгөгдлийн урсгалыг зохицуулах.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">REST API, GraphQL зохиомжлол</span>
+          <span class="ci-topic">Webhook, event-driven архитектур</span>
+          <span class="ci-topic">Message queue (RabbitMQ, Kafka)</span>
+          <span class="ci-topic">iPaaS хэрэгслүүд (Zapier, MuleSoft)</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">REST API</span>
+          <span class="ci-skill">GraphQL</span>
+          <span class="ci-skill">Kafka</span>
+        </div>
+        <div class="ci-level">Дэвшилтэт</div>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="course-item" data-cat="dev" style="--accent-color:#00e5c0; animation-delay:.5s">
+      <div class="ci-num">16</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-dev"><span class="ci-dot dot-dev"></span>Хөгжүүлэлт</div>
+        <h2 class="ci-title">Дижитал хөдөлгөөн &amp; Эффект</h2>
+        <p class="ci-subtitle">Motion Design &amp; VFX — хөдөлгөөнт медиа</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Видео, вэб, мобайл орчинд хөдөлгөөнт дүрслэл, тусгай нөлөөлөл бүтээх. After Effects, Premiere Pro, Lottie ашиглан анимаци, VFX, motion graphics хийх мэргэжлийн ур чадвар.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">After Effects — keyframe анимаци</span>
+          <span class="ci-topic">Motion graphics, title design</span>
+          <span class="ci-topic">VFX, greenscreen, compositing</span>
+          <span class="ci-topic">Lottie — вэб/мобайл анимаци</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">After Effects</span>
+          <span class="ci-skill">Premiere Pro</span>
+          <span class="ci-skill">Lottie</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="course-item" data-cat="dev" style="--accent-color:#00e5c0; animation-delay:.53s">
+      <div class="ci-num">17</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-dev"><span class="ci-dot dot-dev"></span>Хөгжүүлэлт</div>
+        <h2 class="ci-title">Багцын хөгжүүлэлт</h2>
+        <p class="ci-subtitle">Package Development — DevOps, CI/CD</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Программ хангамжийн багц боловсруулах, хувилбар удирдах, автоматаар байршуулах дэд бүтэц барих. Docker, Kubernetes, CI/CD pipeline, package manager ашиглах.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Docker, Kubernetes container</span>
+          <span class="ci-topic">GitHub Actions, Jenkins — CI/CD</span>
+          <span class="ci-topic">npm, pip, Maven package manager</span>
+          <span class="ci-topic">Semantic versioning, changelog</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">Docker</span>
+          <span class="ci-skill">Kubernetes</span>
+          <span class="ci-skill">CI/CD</span>
+        </div>
+        <div class="ci-level">Дэвшилтэт</div>
+      </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="course-item" data-cat="ai" style="--accent-color:#ff6b35; animation-delay:.56s">
+      <div class="ci-num">18</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-ai"><span class="ci-dot dot-ai"></span>Хиймэл оюун</div>
+        <h2 class="ci-title">Хиймэл оюун ухааны ойлголт</h2>
+        <p class="ci-subtitle">AI Fundamentals — машин сургалт, нейрон сүлжээ</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Хиймэл оюун ухааны суурь онол, машин сургалт, гүн сургалтын аргачлалуудтай танилцах. ChatGPT, image recognition, байгалийн хэлний боловсруулалт (NLP) зэрэг практик хэрэглээ.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Машин сургалтын алгоритмууд (supervised, unsupervised)</span>
+          <span class="ci-topic">Нейрон сүлжээ, гүн сургалт</span>
+          <span class="ci-topic">NLP — байгалийн хэлний боловсруулалт</span>
+          <span class="ci-topic">TensorFlow, PyTorch, Scikit-learn</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">TensorFlow</span>
+          <span class="ci-skill">PyTorch</span>
+          <span class="ci-skill">NLP</span>
+        </div>
+        <div class="ci-level">Дунд түвшин</div>
+      </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="course-item" data-cat="sec" style="--accent-color:#ff4d7a; animation-delay:.59s">
+      <div class="ci-num">19</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-sec"><span class="ci-dot dot-sec"></span>Аюулгүй байдал</div>
+        <h2 class="ci-title">ХАБЭ-г хангаж ажиллах</h2>
+        <p class="ci-subtitle">Health &amp; Safety in IT — ажлын байрны стандарт</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Мэдээллийн технологийн ажлын байранд хөдөлмөрийн аюулгүй байдал, эрүүл ахуйн нөхцлийг хангах. Эрсдлийн үнэлгээ хийх, ISO 45001 стандартыг хэрэгжүүлэх, дата төвийн аюулгүй ажиллагаа.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Ажлын байрны эрсдлийн үнэлгээ</span>
+          <span class="ci-topic">ISO 45001 хөдөлмөрийн аюулгүй байдлын стандарт</span>
+          <span class="ci-topic">Дата төвийн аюулгүй ажиллагаа</span>
+          <span class="ci-topic">Гал, цахилгааны аюулгүй байдал</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">ISO 45001</span>
+          <span class="ci-skill">Risk Assess</span>
+          <span class="ci-skill">Compliance</span>
+        </div>
+        <div class="ci-level">Суурь түвшин</div>
+      </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="course-item" data-cat="tech" style="--accent-color:#4f8eff; animation-delay:.62s">
+      <div class="ci-num">20</div>
+      <div class="ci-main">
+        <div class="ci-cat-tag cat-tech"><span class="ci-dot dot-tech"></span>Технологи</div>
+        <h2 class="ci-title">МТ Ерөнхий ойлголт</h2>
+        <p class="ci-subtitle">IT Fundamentals — дижитал орчны суурь</p>
+      </div>
+      <div class="ci-desc">
+        <p class="ci-desc-text">Мэдээллийн технологийн салбарт ажиллахад шаардлагатай үндсэн мэдлэг, ойлголт. Компьютерийн бүтэц, үйлдлийн систем, сүлжээний суурь, интернетийн зарчим, мэдээллийн технологийн хандлага.</p>
+        <div class="ci-topics">
+          <span class="ci-topic">Компьютерийн техник хангамжийн бүтэц</span>
+          <span class="ci-topic">Үйлдлийн систем (Windows, Linux, macOS)</span>
+          <span class="ci-topic">Сүлжээний суурь, TCP/IP, DNS</span>
+          <span class="ci-topic">МТ-ийн ирээдүйн чиг хандлага</span>
+        </div>
+      </div>
+      <div class="ci-right">
+        <div class="ci-skills">
+          <span class="ci-skill">CompTIA A+</span>
+          <span class="ci-skill">Networking</span>
+          <span class="ci-skill">Linux</span>
+        </div>
+        <div class="ci-level">Суурь түвшин</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-title">МТ<br><span>Хөтөлбөр</span></div>
+  <p class="footer-note">Мэдээллийн технологийн мэргэжлийн хөтөлбөр — суурь ойлголтоос дэвшилтэт технологи хүртэл 20 хичээл. Нийт 6 чиглэл.</p>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing);})();
+
+// Filter
+function filter(cat, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let count = 0;
+  document.querySelectorAll('.course-item').forEach((item, i) => {
+    const show = cat === 'all' || item.dataset.cat === cat;
+    item.classList.toggle('hidden', !show);
+    if (show) { item.style.animationDelay = (count * 0.04) + 's'; count++; }
+  });
+  document.getElementById('visCount').textContent = count;
+}
+
+// Intersection observer for fade-in
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity='1'; } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.course-item').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
